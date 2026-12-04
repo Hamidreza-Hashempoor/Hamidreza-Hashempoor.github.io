@@ -450,10 +450,10 @@
                                 </div>
                             </div>
                             <div class="pub-meta">AAAI 2027</div>
-                            <div class="pub-authors"><strong>Hamidreza Hashempoor</strong></div>
+                            <div class="pub-authors"><strong>Hamidreza Hashempoor</strong>, Aishwarya Venkataramanan, Lluís Pastor-Pérez, Steffen Staab</div>
                         </summary>
                         <div class="pub-body">
-                            <p><strong>Abstract:</strong> Coming soon.</p>
+                            <p><strong>Abstract:</strong> Imputing and forecasting time series under missing data requires not only accurate reconstructions but calibrated uncertainty and an account of where it comes from. Existing probabilistic methods place this uncertainty in a generic latent code or output-space kernel decoupled from the temporal dynamics, so their intervals reveal nothing about which part of the sequence model is uncertain. We introduce Stochastic BiHiPPO, built on a single principle: the model's uncertainty should live in the sequence operator itself. On a bidirectional HiPPO backbone, we make the operator random along its own structural degrees of freedom&mdash;the scale of its orthogonal basis, a spectrum-preserving perturbation of the discretized recurrence, and a per-time choice among candidate basis families&mdash;so the model returns calibrated intervals together with an interpretable per-time basis-selection diagnostic, and the whole family of posteriors trains under a single evidence lower bound with closed-form divergences; forecasting is the special case of a right-aligned missing block. We prove that, (i) the operator perturbation leaves the recurrence spectrum invariant (stability for every posterior sample), (ii) a log-Jacobian cancellation renders the ELBO fully analytical, and (iii) the predictive variance decomposes exactly into aleatoric and epistemic parts. Across extensive evaluations on real-world sensors, high-dimensional video, and synthetic signals under diverse missingness patterns, Stochastic BiHiPPO performs strongly while delivering calibrated intervals and its interpretable diagnostic.</p>
                         </div>
                     </details>
 

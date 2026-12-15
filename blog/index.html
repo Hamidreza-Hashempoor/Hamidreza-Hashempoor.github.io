@@ -398,9 +398,130 @@
                 gap: 6px;
             }
         }
+
+        /* Electric-field background (electricity_field/): fixed behind the page,
+           hidden by the opaque panels, visible behind plain text and between cards. */
+        .field-bg {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100lvh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.9s ease;
+        }
+
+        .field-bg.is-live {
+            opacity: 1;
+        }
+
+        .field-bg.is-off {
+            visibility: hidden;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+        }
+
+        .field-controls {
+            position: fixed;
+            left: 18px;
+            bottom: 16px;
+            z-index: 3;
+            display: flex;
+            gap: 8px;
+        }
+
+        .field-controls[hidden] {
+            display: none;
+        }
+
+        .field-btn {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: #ffffff;
+            color: var(--muted);
+            box-shadow: 0 2px 8px rgba(40, 48, 56, 0.12);
+            cursor: pointer;
+            font: inherit;
+            transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field-btn:hover {
+            color: var(--link-hover);
+            border-color: #b9c6d0;
+            box-shadow: 0 3px 10px rgba(40, 48, 56, 0.18);
+        }
+
+        .field-btn:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 2px;
+        }
+
+        .field-btn svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .field-btn[aria-pressed="true"] {
+            color: #2e74c4;
+        }
+
+        .field-btn .info-i {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        @media (max-width: 640px) {
+            .field-controls {
+                left: 10px;
+                bottom: 10px;
+                gap: 6px;
+            }
+
+            .field-btn {
+                width: 30px;
+                height: 30px;
+            }
+
+            .field-btn svg {
+                width: 15px;
+                height: 15px;
+            }
+
+            .field-btn .info-i {
+                font-size: 15px;
+            }
+        }
+
+        @media print {
+            .field-bg,
+            .field-controls {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
+    <div id="field-bg" class="field-bg" aria-hidden="true"></div>
     <main class="page">
         <aside class="sidebar">
             <div class="photo-wrap">
@@ -762,5 +883,16 @@
             </section>
         </section>
     </main>
+
+    <div id="field-controls" class="field-controls" hidden>
+        <button type="button" id="field-toggle" class="field-btn" aria-pressed="false" title="Turn off the electric-field background" aria-label="Turn off the electric-field background">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8"></path><path d="M6.6 7.2a7.5 7.5 0 1 0 10.8 0"></path></svg>
+        </button>
+        <a class="field-btn" href="electricity_field/index.html" title="Physics &amp; formulation" aria-label="Physics and formulation of the background simulation"><span class="info-i" aria-hidden="true">i</span></a>
+    </div>
+
+    <script src="electricity_field/field-sim.js"></script>
+    <script src="electricity_field/field-view.js"></script>
+    <script src="electricity_field/field-background.js"></script>
 </body>
 </html>

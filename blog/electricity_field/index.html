@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A charge shuttle between two plates | Physics of the page background</title>
+  <meta name="description" content="The physics behind the electric-field background: contact charging, the equations of motion, contacts, units, numerics, a live demo and a validation table.">
+  <style>
+    :root {
+      --paper: #fffef8;
+      --ink: #1f2429;
+      --muted: #55606a;
+      --line: #d8d3c9;
+      --accent: #8a2d1f;
+      --accent-soft: #f2ebe2;
+      --maxw: 920px;
+      --minus: #2e74c4;
+      --plus: #d4483a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 520px at 5% -10%, #f3efe5 0%, rgba(243, 239, 229, 0) 65%),
+        radial-gradient(900px 440px at 95% 0%, #efe6dc 0%, rgba(239, 230, 220, 0) 62%),
+        #f8f6f1;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", serif;
+      line-height: 1.7;
+    }
+
+    .page {
+      width: min(var(--maxw), 94vw);
+      margin: 0 auto;
+      padding: 42px 0 56px;
+    }
+
+    .article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 14px 40px rgba(40, 35, 26, 0.08);
+      padding: clamp(20px, 4vw, 46px);
+    }
+
+    .sans {
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      letter-spacing: 0.02em;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .post-stats {
+      margin: 6px 0 16px;
+      display: grid;
+      gap: 8px;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      color: #4f5963;
+    }
+
+    .stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      line-height: 1.35;
+    }
+
+    .stat svg {
+      width: 20px;
+      height: 20px;
+      stroke: #5a626c;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .stat strong {
+      color: #343b42;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .authors {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .tools {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+
+    .tools a {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid #d6c6b7;
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .toc {
+      margin-top: 20px;
+      padding: 10px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .toc a {
+      color: #203142;
+      text-decoration: none;
+      margin-right: 10px;
+      white-space: nowrap;
+    }
+
+    h2 {
+      margin: 34px 0 10px;
+      font-size: clamp(1.25rem, 2.7vw, 1.75rem);
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 22px 0 6px;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 13px;
+      font-size: 1.04rem;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .eq {
+      margin: 15px 0;
+      padding: 12px 14px;
+      border: 1px solid #e0dbd1;
+      background: #fff;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .eq-note {
+      margin-top: -3px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .figure-full {
+      margin: 20px auto;
+      border: 1px solid #e4dfd6;
+      border-radius: 9px;
+      background: #fff;
+      padding: 10px;
+      max-width: 100%;
+    }
+
+    .figure-full svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure-full figcaption {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    ul {
+      margin-top: 6px;
+      margin-bottom: 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 0.75em;
+      height: 0.75em;
+      border-radius: 50%;
+      vertical-align: 0;
+      margin-right: 3px;
+    }
+
+    .callout {
+      margin: 16px 0;
+      padding: 10px 14px;
+      border: 1px solid #e0dbd1;
+      border-left: 4px solid #9aa6b1;
+      border-radius: 8px;
+      background: #fbfaf6;
+      font-size: 0.98rem;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid #e4dfd6;
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid #efebe4;
+      vertical-align: top;
+    }
+
+    th {
+      background: #faf8f3;
+      color: #4b545d;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td.num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .group td {
+      background: #fbfaf6;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    #val-table td:nth-child(2) {
+      min-width: 180px;
+    }
+
+    .val-note {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .ok, .bad {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .ok {
+      background: #e6f3ea;
+      color: #22663a;
+    }
+
+    .bad {
+      background: #fbe4e1;
+      color: #a32a1b;
+    }
+
+    .val-summary {
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      font-size: 0.95rem;
+      color: #3d464f;
+    }
+
+    /* live demo */
+    .demo {
+      position: relative;
+      height: clamp(300px, 52vh, 460px);
+      margin: 16px 0 10px;
+      border: 1px solid #e0dbd1;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    .demo-hint {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      font-size: 0.8rem;
+      pointer-events: none;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .demo-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 18px;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      font-size: 0.88rem;
+      color: #3d464f;
+    }
+
+    .demo-controls label {
+      display: grid;
+      gap: 2px;
+    }
+
+    .demo-controls .lab {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .demo-controls output {
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .demo-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .demo-buttons {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+
+    .demo-buttons button {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: #fff;
+      border: 1px solid #d6c6b7;
+      border-radius: 999px;
+      padding: 5px 13px;
+      cursor: pointer;
+    }
+
+    .demo-buttons button:hover {
+      background: var(--accent-soft);
+    }
+
+    .readouts {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      font-size: 0.88rem;
+      color: #3d464f;
+    }
+
+    .readouts strong {
+      font-variant-numeric: tabular-nums;
+      color: #1f2429;
+    }
+
+    .refs li {
+      font-size: 0.96rem;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+
+    @media (max-width: 900px) {
+      p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .demo-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="page">
+    <article class="article">
+      <div class="meta">Interactive note • Physics of the page background</div>
+      <div class="post-stats" aria-label="Post metadata">
+        <div class="stat">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v6l4 2"></path>
+          </svg>
+          <span>12 minute read</span>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="16" rx="2"></rect>
+            <path d="M8 2.5v4M16 2.5v4M3 9.5h18"></path>
+          </svg>
+          <span><strong>Published:</strong> December 15, 2026</span>
+        </div>
+      </div>
+      <h1>A charge shuttle between two plates</h1>
+      <p class="authors">Hamidreza Hashempoor • Institute for AI, University of Stuttgart</p>
+
+      <div class="tools">
+        <a href="../index.html">← Back to the main page</a>
+        <a href="#demo">Live demo</a>
+        <a href="#validation">Validation</a>
+      </div>
+
+      <div class="toc">
+        <a href="#see">What you see</a>
+        <a href="#field">Field</a>
+        <a href="#charging">Contact charging</a>
+        <a href="#motion">Equations of motion</a>
+        <a href="#contacts">Contacts</a>
+        <a href="#boundaries">Boundaries</a>
+        <a href="#units">Units and numbers</a>
+        <a href="#numerics">Numerics</a>
+        <a href="#demo">Demo</a>
+        <a href="#validation">Validation</a>
+        <a href="#limits">Limits</a>
+        <a href="#refs">References</a>
+      </div>
+
+      <h2 id="see">What you see</h2>
+      <p>
+        The background of the <a href="../index.html">main page</a> is a small physics simulation. The left and right edges of the window are two metal plates.
+        The left plate is at low potential (<span class="swatch" style="background: var(--minus)"></span>negative, marked −) and the right plate is at high potential
+        (<span class="swatch" style="background: var(--plus)"></span>positive, marked +). The faint horizontal lines are field lines. Each one starts on a + charge of
+        the right plate and ends on a − charge of the left plate. The small arrowheads show that the field points from + to −, to the left.
+      </p>
+      <p>
+        The dots are small conducting spheres, for example hollow metal-coated microspheres. Their color is their charge:
+        <span class="swatch" style="background: var(--minus)"></span>blue is negative, <span class="swatch" style="background: var(--plus)"></span>red is positive and
+        <span class="swatch" style="background: #808892"></span>grey is nearly neutral. A sphere that touches the − plate picks up negative charge. The − plate then
+        repels it and the + plate attracts it, so it flies to the right. At the + plate it swaps to a positive charge and flies back. This back-and-forth transport of
+        charge is the classic <em>charge shuttle</em>, also known as electrostatic ping-pong or contact charge electrophoresis.
+      </p>
+      <p>
+        Gravity pulls every sphere slowly down while it shuttles, so each one zig-zags down the page. When a sphere reaches the bottom edge of the window it re-enters at
+        the top with zero vertical velocity. It keeps its horizontal position, horizontal velocity and charge. Clicking an empty part of the background drops in a new
+        sphere. It carries a small leftover charge, so it first drifts slowly toward one plate before the shuttle starts.
+      </p>
+
+      <figure class="figure-full" aria-label="Sketch of the setup">
+        <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig1-title">
+          <title id="fig1-title">A negative plate on the left, a positive plate on the right, field arrows pointing left, and a sphere zig-zagging down between the plates</title>
+          <defs>
+            <marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M1,1 L9,5 L1,9" fill="none" stroke="#8a95a0" stroke-width="1.6"></path>
+            </marker>
+            <marker id="arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#3d464f"></path>
+            </marker>
+          </defs>
+          <rect x="40" y="18" width="9" height="264" rx="2" fill="#2e74c4"></rect>
+          <rect x="591" y="18" width="9" height="264" rx="2" fill="#d4483a"></rect>
+          <g fill="#2e74c4" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+            <text x="62" y="44">−</text><text x="62" y="104">−</text><text x="62" y="164">−</text><text x="62" y="224">−</text>
+          </g>
+          <g fill="#d4483a" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+            <text x="578" y="44">+</text><text x="578" y="104">+</text><text x="578" y="164">+</text><text x="578" y="224">+</text>
+          </g>
+          <g stroke="#8a95a0" stroke-width="1.2" opacity="0.75">
+            <line x1="566" y1="39" x2="80" y2="39" marker-end="url(#arrE)"></line>
+            <line x1="566" y1="99" x2="80" y2="99" marker-end="url(#arrE)"></line>
+            <line x1="566" y1="159" x2="80" y2="159" marker-end="url(#arrE)"></line>
+            <line x1="566" y1="219" x2="80" y2="219" marker-end="url(#arrE)"></line>
+          </g>
+          <g fill="none" stroke-width="2.4" stroke-linecap="round">
+            <path d="M54,30 L586,62" stroke="#2e74c4"></path>
+            <path d="M586,62 L54,94" stroke="#d4483a"></path>
+            <path d="M54,94 L586,126" stroke="#2e74c4"></path>
+            <path d="M586,126 L54,158" stroke="#d4483a"></path>
+            <path d="M54,158 L586,190" stroke="#2e74c4"></path>
+            <path d="M586,190 L54,222" stroke="#d4483a"></path>
+            <path d="M54,222 L330,239" stroke="#2e74c4"></path>
+          </g>
+          <circle cx="330" cy="239" r="6" fill="#2e74c4"></circle>
+          <g font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3d464f" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+            <text x="300" y="30" text-anchor="middle" fill="#6b7480">E</text>
+            <text x="200" y="64" fill="#2e74c4">q = −q<tspan baseline-shift="sub" font-size="10">c</tspan> → moves right</text>
+            <text x="420" y="101" fill="#d4483a">q = +q<tspan baseline-shift="sub" font-size="10">c</tspan> → moves left</text>
+            <line x1="616" y1="120" x2="616" y2="178" stroke="#3d464f" stroke-width="1.6" marker-end="url(#arrK)"></line>
+            <text x="624" y="154">g</text>
+            <text x="20" y="295" fill="#6b7480">bottom edge → back to the top with V<tspan baseline-shift="sub" font-size="10">y</tspan> = 0</text>
+          </g>
+        </svg>
+        <figcaption>Figure 1. The setup. The field points from the + plate to the − plate. Each contact flips the sphere's charge, so it shuttles between the plates while gravity pulls it down. The drop per crossing is drawn roughly to scale: about 5.5% of the gap for the example below.</figcaption>
+      </figure>
+
+      <h2 id="field">The field between the plates</h2>
+      <p>
+        Measure $x$ from the face of the − plate toward the + plate, so $\hat{\mathbf x}$ points to the right, and let the plates be a distance $d$ apart with voltage
+        $V$ between them. The plates are much larger than the gap, so the field between them is uniform:
+      </p>
+      <div class="eq">$$\varphi(x)=\frac{V}{d}\,x,\qquad \mathbf E=-\nabla\varphi=-\frac{V}{d}\,\hat{\mathbf x},\qquad \mathbf F_E=q\,\mathbf E=-q\,\frac{V}{d}\,\hat{\mathbf x}.$$</div>
+      <p class="eq-note">A negative sphere is pushed to the right, toward the + plate. A positive sphere is pushed to the left.</p>
+
+      <h2 id="charging">Contact charging</h2>
+      <p>
+        A conducting sphere of radius $a$ that touches a plate takes the plate's potential. Charge flows onto it until the field around it is that of a conducting bump on the
+        plate. The charge it ends up with is a classical result of electrostatics, found with image charges (Félici) and in bispherical coordinates (Davis):
+      </p>
+      <div class="eq">$$q_c=\frac{2\pi^3}{3}\,\varepsilon_0\,a^2E=\frac{\pi^2}{6}\,4\pi\varepsilon_0a^2E\approx 1.645\cdot4\pi\varepsilon_0a^2E,\qquad E=\frac{V}{d}.$$</div>
+      <p class="eq-note">The sign is that of the plate: $-q_c$ at the − plate and $+q_c$ at the + plate. This is Eq. (37) of Drews, Kowalik and Bishop (2014), valid when $d\gg a$.</p>
+      <p>
+        A sphere arrives at the + plate carrying $-q_c$ and leaves carrying $+q_c$, so the + plate hands it $2q_c$. A round trip is two crossings of duration $t$ each,
+        so one shuttling sphere carries a mean current
+      </p>
+      <div class="eq">$$\bar I=\frac{2q_c}{2t}=\frac{q_c}{t}.$$</div>
+
+      <h3>Why the sphere leaves the plate</h3>
+      <p>
+        Right after contact, the field pushes the sphere away with force $q_cE$. At the same time the sphere is attracted to its own image charge in the plate.
+        Treating its charge as a point at the centre (a distance $a$ from the plate, so the image sits at $2a$), the net push is
+      </p>
+      <div class="eq">$$F_{\text{lift}}=q_cE-\frac{q_c^2}{4\pi\varepsilon_0(2a)^2}=q_cE\Big(1-\frac{\pi^2}{24}\Big)\approx0.589\,q_cE.$$</div>
+      <p>
+        The exact sphere-on-plane solution gives $F_{\text{lift}}=\frac{1+6\zeta(3)}{\pi^2}\,q_cE\approx0.832\,q_cE$ (Smith and Barakat 1975; Eq. (41) of Drews et al. 2014).
+        Both values are positive, so the sphere always lifts off. The point-charge model underestimates the force, but only within a few radii of the plate.
+        Even removing the image force entirely changes the crossing time by only 0.7% for the example below.
+      </p>
+
+      <h2 id="motion">Equations of motion</h2>
+      <p>For sphere $i$ with mass $m$, charge $q_i$, position $\mathbf r_i=(x_i,y_i)$ and velocity $\mathbf v_i$, with $\hat{\mathbf y}$ pointing down the page:</p>
+      <div class="eq">$$m\frac{d\mathbf v_i}{dt}=q_i\mathbf E+\sum_{j\neq i}\frac{q_iq_j}{4\pi\varepsilon_0}\frac{\mathbf r_i-\mathbf r_j}{|\mathbf r_i-\mathbf r_j|^3}+\frac{q_i^2}{16\pi\varepsilon_0}\left[\frac{1}{(d-x_i)^2}-\frac{1}{x_i^2}\right]\hat{\mathbf x}+mg\,\hat{\mathbf y}-6\pi\eta a\,f(\mathrm{Re}_i)\,\mathbf v_i$$</div>
+      <p class="eq-note">The terms, in order: the uniform field, Coulomb forces between the spheres, attraction to the first image in each plate, gravity, and air drag.</p>
+      <p>
+        The spheres in the example reach Reynolds numbers of about 10. That is beyond the pure Stokes regime, so the Stokes drag $6\pi\eta a\mathbf v$ is multiplied by the
+        Schiller–Naumann correction, which holds for $\mathrm{Re}\lesssim 800$:
+      </p>
+      <div class="eq">$$f(\mathrm{Re})=1+0.15\,\mathrm{Re}^{0.687},\qquad \mathrm{Re}=\frac{2a\rho_f|\mathbf v|}{\eta}.$$</div>
+      <p>
+        The drag couples the two directions. While a sphere crosses at full speed, its drag factor is about 1.7, so it falls more slowly than it would at rest.
+        Its average fall speed while shuttling is about two thirds of its settling speed.
+      </p>
+
+      <h2 id="contacts">Contacts</h2>
+      <h3>Sphere and plate</h3>
+      <p>
+        The sphere bounces with restitution $e_w=0.5$: its normal velocity reverses and halves. Its charge is set to $-q_c$ at the − plate or $+q_c$ at the + plate.
+        If the voltage changes, $q_c$ scales with it, but a sphere keeps its old charge until its next contact.
+      </p>
+      <h3>Sphere and sphere</h3>
+      <p>
+        Two spheres collide inelastically along their line of centres with restitution $e_p=0.5$, conserving momentum. Because they are conductors, they also exchange charge
+        while they touch. Let $\hat{\mathbf n}$ be the unit vector from sphere $i$ to sphere $j$ and $\bar Q=\tfrac12(q_i+q_j)$. Then
+      </p>
+      <div class="eq">$$q_i'=\bar Q+q_c\,\hat{\mathbf n}\cdot\hat{\mathbf x},\qquad q_j'=\bar Q-q_c\,\hat{\mathbf n}\cdot\hat{\mathbf x}.$$</div>
+      <p>
+        The shared part $\bar Q$ follows from symmetry: two equal touching spheres split any total charge equally. The extra $\pm q_c\cos\theta$ is induced by the field.
+        For a field along the line of centres, the plane through the contact point is an equipotential by mirror symmetry. So each sphere sees exactly the sphere-on-a-plate
+        problem above, and the spheres carry $\pm q_c$ (for a pair well away from the plates and from other spheres). A field across the line of centres moves no charge. By linearity, a field at angle $\theta$ moves
+        $q_c\cos\theta$. The sphere on the − side becomes more positive and the one on the + side more negative, so the field pulls them apart.
+        In a head-on collision they bounce off each other as if each were a small plate. Total charge is conserved exactly.
+      </p>
+
+      <h2 id="boundaries">Boundaries</h2>
+      <ul>
+        <li><strong>Left and right:</strong> the plates, with the contact rules above.</li>
+        <li><strong>Bottom:</strong> a sphere that passes the bottom edge of the window is moved to the top edge with zero vertical velocity. Its horizontal position,
+          horizontal velocity and charge are kept, so it continues its zig-zag.</li>
+        <li><strong>Top:</strong> an insulating lid. A sphere knocked upward in a collision bounces off it with restitution $e_w$.</li>
+      </ul>
+
+      <h2 id="units">Units and numbers</h2>
+      <p>
+        The simulation measures length in units of the gap $d$, charge in units of $q_c$ and time in units of $t_0=\sqrt{md/(q_cE)}$. Then every force is a multiple of the
+        reference field force $q_cE$, and the equations of motion become
+      </p>
+      <div class="eq">$$\frac{d\mathbf V_i}{d\tau}=-sQ_i\hat{\mathbf x}+K\sum_{j\neq i}Q_iQ_j\frac{\mathbf X_i-\mathbf X_j}{|\mathbf X_i-\mathbf X_j|^3}+\frac{KQ_i^2}{4}\left[\frac{1}{(1-X_i)^2}-\frac{1}{X_i^2}\right]\hat{\mathbf x}+G\hat{\mathbf y}-\Gamma f\big(\mathrm{Re}_0|\mathbf V_i|\big)\mathbf V_i$$</div>
+      <div class="eq">$$s=\frac{V}{V_{\text{ref}}},\quad A=\frac ad,\quad K=\frac{q_c}{4\pi\varepsilon_0d^2E}=\frac{\pi^2}{6}A^2,\quad G=\frac{mg}{q_cE},\quad \Gamma=\frac{t_0}{\tau_r}=\frac{6\pi\eta a\,t_0}{m},\quad \mathrm{Re}_0=\frac{2a\rho_f\,d}{\eta\,t_0}.$$</div>
+      <p class="eq-note">The contact charge becomes $Q=\mp s$. The coupling $K$ is not a free parameter: it follows from $q_c$.</p>
+      <p>
+        The background uses the numbers of a real system: hollow metal-coated microspheres in air between plates 5 cm apart at 15 kV. The field is a tenth of the
+        breakdown field of air. Your browser computes the table below from these inputs. The last group comes from running the simulation itself.
+      </p>
+      <div class="table-wrap">
+        <table class="ex-table" aria-label="Physical example">
+          <thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="3">Inputs</td></tr>
+            <tr><td>Sphere radius</td><td>$a$</td><td class="num">50 µm</td></tr>
+            <tr><td>Sphere density (hollow, metal-coated)</td><td>$\rho_p$</td><td class="num">400 kg/m³</td></tr>
+            <tr><td>Plate gap</td><td>$d$</td><td class="num">5 cm</td></tr>
+            <tr><td>Voltage</td><td>$V$</td><td class="num">15 kV</td></tr>
+            <tr><td>Air viscosity and density</td><td>$\eta,\ \rho_f$</td><td class="num">1.81 × 10⁻⁵ Pa·s, 1.20 kg/m³</td></tr>
+            <tr class="group"><td colspan="3">Derived</td></tr>
+            <tr><td>Field (fraction of air breakdown, ≈ 3 MV/m)</td><td>$E=V/d$</td><td class="num" id="x-E">–</td></tr>
+            <tr><td>Mass</td><td>$m$</td><td class="num" id="x-m">–</td></tr>
+            <tr><td>Contact charge</td><td>$q_c$</td><td class="num" id="x-qc">–</td></tr>
+            <tr><td>Field force and weight</td><td>$q_cE,\ mg$</td><td class="num" id="x-F">–</td></tr>
+            <tr><td>Time unit and drag relaxation time</td><td>$t_0,\ \tau_r$</td><td class="num" id="x-t">–</td></tr>
+            <tr><td>Gravity, drag and Reynolds parameters</td><td>$G,\ \Gamma,\ \mathrm{Re}_0$</td><td class="num" id="x-dim">–</td></tr>
+            <tr class="group"><td colspan="3">From the simulation</td></tr>
+            <tr><td>Drift speed in the field (terminal)</td><td>$w_E$</td><td class="num" id="x-wE">–</td></tr>
+            <tr><td>Settling speed (terminal)</td><td>$w_g$</td><td class="num" id="x-wg">–</td></tr>
+            <tr><td>Crossing time while shuttling</td><td>$t$</td><td class="num" id="x-tc">–</td></tr>
+            <tr><td>Drop per crossing</td><td>$\Delta y$</td><td class="num" id="x-dy">–</td></tr>
+            <tr><td>Mean current per shuttling sphere</td><td>$\bar I=q_c/t$</td><td class="num" id="x-I">–</td></tr>
+            <tr><td>Playback on screen (slow motion)</td><td>0.8 s per $t_0$</td><td class="num" id="x-slow">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="numerics">Numerics</h2>
+      <ul>
+        <li><strong>Integrator:</strong> classical fourth-order Runge–Kutta with a fixed step $h=0.004\,t_0$. Check 10 below measures its order; the error is about
+          $10^{-12}$ per crossing.</li>
+        <li><strong>Plate contacts inside a step:</strong> when a step would carry a sphere into a plate, the contact time is found from the cubic Hermite interpolant of
+          $x(t)$ between the step ends. The step is split there, the contact applied, and the rest of the step integrated.</li>
+        <li><strong>Sphere contacts:</strong> resolved after each step (overlap removal, collision impulse and charge exchange).</li>
+        <li><strong>Real time:</strong> the page plays 0.8 s of screen time per $t_0$, about 50 times slower than the real system, so a crossing takes about 2 s.
+          A time accumulator decouples the physics step from the frame rate.</li>
+        <li><strong>Drawn size:</strong> spheres are drawn with a 3.4 px radius, so $A=3.4\,\text{px}/d_{\text{px}}\approx0.0025$ on a 1400 px window, versus 0.001 in the
+          example. $A$ only enters the contact distance and $K$. At a fixed separation measured in radii the contact forces do not depend on $A$, and a single sphere's
+          crossing time changes by 0.15% between $A=0.001$ and $A=0.003$.</li>
+      </ul>
+
+      <h2 id="demo">Live demo</h2>
+      <p>The same engine as the background, with stronger colors. Click inside the box to drop in a sphere and use the sliders to change the physics.</p>
+      <div class="demo" id="demo-box" aria-label="Live simulation: two plates with shuttling charged spheres">
+        <span class="demo-hint">click to drop a sphere</span>
+      </div>
+      <div class="demo-controls">
+        <label>
+          <span class="lab"><span>Voltage</span><output id="o-volt">× 1.00</output></span>
+          <input type="range" id="s-volt" min="0.5" max="1.5" step="0.05" value="1">
+        </label>
+        <label>
+          <span class="lab"><span>Gravity</span><output id="o-grav">× 1.00</output></span>
+          <input type="range" id="s-grav" min="0" max="2" step="0.05" value="1">
+        </label>
+        <label>
+          <span class="lab"><span>Air viscosity</span><output id="o-visc">× 1.00</output></span>
+          <input type="range" id="s-visc" min="0" max="2" step="0.05" value="1">
+        </label>
+      </div>
+      <div class="demo-buttons">
+        <button type="button" id="b-drop">Drop 5 spheres</button>
+        <button type="button" id="b-clear">Clear</button>
+        <button type="button" id="b-pause">Pause</button>
+        <button type="button" id="b-reset">Reset sliders</button>
+      </div>
+      <div class="readouts" aria-live="off">
+        <span>Spheres: <strong id="r-n">–</strong></span>
+        <span>Plate contacts: <strong id="r-c">–</strong> per $t_0$</span>
+        <span>Current from the + plate: <strong id="r-i">–</strong> $q_c/t_0$ ≈ <strong id="r-pa">–</strong> pA</span>
+      </div>
+      <p class="eq-note" style="margin-top: 8px">The viscosity slider scales both $\Gamma\propto\eta$ and $\mathrm{Re}_0\propto1/\eta$. At zero there is no air: the spheres fall freely and the shuttle speeds up until the bounce losses balance the field's work.</p>
+
+      <h2 id="validation">Validation</h2>
+      <p>
+        Your browser runs the checks below when the page loads, using the same engine. Each one compares the simulation with a closed-form result or a conservation law.
+        A check passes when the relative error is below $10^{-3}$. The order checks need a measured order within 0.1 of 4, and the conservation and rule checks need an
+        absolute error below the stated tolerance.
+      </p>
+      <p class="val-summary" id="val-summary">Running the checks…</p>
+      <div class="table-wrap">
+        <table id="val-table" aria-label="Validation results">
+          <thead><tr><th>#</th><th>Check</th><th>Analytical result</th><th>Expected</th><th>Simulated</th><th>Error</th><th></th></tr></thead>
+          <tbody><tr><td colspan="7">Needs JavaScript.</td></tr></tbody>
+        </table>
+      </div>
+      <p>What the checks cover:</p>
+      <ul>
+        <li><strong>1–4, single sphere:</strong> crossing from rest in vacuum ($T=\sqrt{2L}$, $L=1-2A$), with Stokes drag, settling under gravity, and the implicit terminal
+          speeds with Schiller–Naumann drag.</li>
+        <li><strong>5, two spheres:</strong> energy and momentum conservation for a repelling pair, $v^2=4K(1/R_0-1/R)$.</li>
+        <li><strong>6, the shuttle itself:</strong> in vacuum with restitution $e$, the bounce speed settles at $v^2=2L/(1-e^2)$, so each crossing takes
+          $t=\sqrt{2L(1-e)/(1+e)}$ and the + plate delivers $\bar I=1/t$.</li>
+        <li><strong>7–9, conservation:</strong> total charge with every effect on, the lift-off force, and the work–energy balance with full drag.</li>
+        <li><strong>10–12, the method and the rules:</strong> the integrator's order, the bottom-edge rule and the charge exchange between touching spheres.</li>
+      </ul>
+
+      <h2 id="limits">What the model leaves out</h2>
+      <ul>
+        <li>Buoyancy (0.3% of the weight here), added mass (0.15%), the Basset history force, lift forces and the spheres' rotation.</li>
+        <li>The extra drag near the plates, the polarization (dipole) forces between spheres, and the near-field electrostatics closer than a few radii, where the image
+          model is approximate (see the lift-off force above).</li>
+        <li>Incomplete charging. Experiments in liquids find that spheres sometimes pick up only part of $q_c$ (about 60% in Drews et al. 2014).</li>
+        <li>Ion wind and corona, and the plates' edges: the window is treated as part of infinitely tall plates.</li>
+      </ul>
+
+      <h2 id="refs">References</h2>
+      <ol class="refs">
+        <li>A. M. Drews, M. Kowalik and K. J. M. Bishop, “Charge and force on a conductive sphere between two parallel electrodes: A Stokesian dynamics approach,” <em>J. Appl. Phys.</em> 116, 074903 (2014).</li>
+        <li>G. S. Smith and R. Barakat, <em>Appl. Sci. Res.</em> 30, 418 (1975).</li>
+        <li>N. J. Félici, <em>Rev. Gén. Électr.</em> 75, 1145 (1966).</li>
+        <li>M. H. Davis, <em>Q. J. Mech. Appl. Math.</em> 17, 499 (1964).</li>
+        <li>A. T. Pérez, “Charge and force on a conducting sphere between two parallel electrodes,” <em>J. Electrostat.</em> 56, 199 (2002).</li>
+        <li>L. Schiller and A. Naumann, “Über die grundlegenden Berechnungen bei der Schwerkraftaufbereitung,” <em>Z. Ver. Dtsch. Ing.</em> 77, 318 (1933).</li>
+        <li>J. D. Jackson, <em>Classical Electrodynamics</em>, 3rd ed., Wiley (1999), Ch. 2 (method of images).</li>
+      </ol>
+
+      <footer>
+        The simulation code is in <a href="field-sim.js">field-sim.js</a> (engine), <a href="field-view.js">field-view.js</a> (drawing) and
+        <a href="validation.js">validation.js</a> (checks). <a href="../index.html">Back to the main page</a>.
+      </footer>
+    </article>
+  </div>
+
+  <script src="field-sim.js"></script>
+  <script src="field-view.js"></script>
+  <script src="validation.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var FS = window.FieldSim, ex = FS.physicalExample();
+
+      function el(id) { return document.getElementById(id); }
+
+      function sci(x, digits) {
+        if (x === 0) return '0';
+        var e = Math.floor(Math.log(Math.abs(x)) / Math.LN10), m = x / Math.pow(10, e);
+        if (Math.abs(m) >= 9.9995) { m /= 10; e += 1; }
+        var sup = String(e).replace('-', '\u207b').replace(/[0-9]/g, function (d) { return '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'[d]; });
+        return m.toFixed(digits) + ' × 10' + sup;
+      }
+
+      function snFactor(Re) { return 1 + 0.15 * Math.pow(Re, 0.687); }
+
+      function terminal(F) {
+        var lo = 0, hi = F / ex.Gamma;
+        for (var k = 0; k < 200; k++) {
+          var m = 0.5 * (lo + hi);
+          if (ex.Gamma * snFactor(ex.Re0 * m) * m > F) hi = m; else lo = m;
+        }
+        return 0.5 * (lo + hi);
+      }
+
+      /* ---------- example table ---------- */
+      (function () {
+        var v0 = ex.inputs.d / ex.t0;                 // velocity unit d/t0 [m/s]
+        el('x-E').textContent = sci(ex.E, 1) + ' V/m (' + Math.round(ex.breakdownFraction * 100) + '%)';
+        el('x-m').textContent = sci(ex.m, 2) + ' kg';
+        el('x-qc').textContent = (ex.qc * 1e12).toFixed(3) + ' pC';
+        el('x-F').textContent = (ex.FE * 1e9).toFixed(1) + ' nN,  ' + (ex.weight * 1e9).toFixed(2) + ' nN';
+        el('x-t').textContent = (ex.t0 * 1e3).toFixed(1) + ' ms,  ' + (ex.tauR * 1e3).toFixed(1) + ' ms';
+        el('x-dim').textContent = ex.G.toFixed(4) + ',  ' + ex.Gamma.toFixed(3) + ',  ' + ex.Re0.toFixed(1);
+        var wE = terminal(1), wg = terminal(ex.G);
+        el('x-wE').textContent = wE.toFixed(3) + ' d/t₀ = ' + (wE * v0).toFixed(2) + ' m/s (Re ' + (ex.Re0 * wE).toFixed(1) + ')';
+        el('x-wg').textContent = wg.toFixed(4) + ' d/t₀ = ' + (wg * v0 * 100).toFixed(1) + ' cm/s (Re ' + (ex.Re0 * wg).toFixed(2) + ')';
+
+        // one sphere shuttling for 40 crossings; average the last 20
+        var s = FS.create({ A: ex.A, H: 1e6, coulomb: false, collisions: false, lid: false, recirculate: false });
+        s.add({ x: 0.5, y: 0.5, q: -0.2 });
+        var ct = [], cy = [];
+        while (s.time < 300 && ct.length < 41) {
+          s.events.length = 0;
+          s.step();
+          for (var i = 0; i < s.events.length; i++) {
+            if (s.events[i].type === 'contact') { ct.push(s.events[i].t); cy.push(s.particles[0].y); }
+          }
+        }
+        if (ct.length >= 41) {
+          var tc = (ct[40] - ct[20]) / 20, dy = (cy[40] - cy[20]) / 20;
+          el('x-tc').textContent = tc.toFixed(3) + ' t₀ = ' + (tc * ex.t0 * 1e3).toFixed(1) + ' ms';
+          el('x-dy').innerHTML = dy.toFixed(4) + ' d = ' + (dy * ex.inputs.d * 1e3).toFixed(2) + ' mm (mean fall speed ' + (dy / tc / wg * 100).toFixed(0) + '% of w<sub>g</sub>)';
+          el('x-I').innerHTML = (1 / tc).toFixed(3) + ' q<sub>c</sub>/t₀ = ' + (ex.qc / (tc * ex.t0) * 1e12).toFixed(2) + ' pA';
+        }
+        el('x-slow').textContent = '× ' + (0.8 / ex.t0).toFixed(0);
+      })();
+
+      /* ---------- live demo ---------- */
+      var box = el('demo-box');
+      var sim = FS.create({ seed: 20261215 });
+      var samples = [];
+      var view = window.FieldView.create(box, sim, {
+        inset: 10, plateWidth: 5, radius: 3.6, trailAlpha: 0.45, trailWidth: 1.8, lineAlpha: 0.13,
+        signAlpha: 0.85, plateAlpha: 0.92, haloAlpha: 0.16, particleAlpha: 1, flashAlpha: 0.5,
+        onFrame: function (v, ts) {
+          if (!samples.length || ts - samples[samples.length - 1].ts > 250) {
+            samples.push({ ts: ts, t: sim.time, c: sim.stats.contacts, q: sim.stats.deliveredPlus });
+            while (samples.length > 2 && ts - samples[0].ts > 4000) samples.shift();
+            updateReadouts();
+          }
+        }
+      });
+
+      function dropAt(n, top) {
+        for (var i = 0; i < n; i++) {
+          var y = top ? sim.params.A + 0.03 * i * sim.params.H / Math.max(1, n) : (0.03 + 0.94 * sim.rand()) * sim.params.H;
+          sim.add({ x: 0.06 + 0.88 * sim.rand(), y: y, q: sim.residualCharge(), clicked: !!top });
+        }
+      }
+
+      function updateReadouts() {
+        el('r-n').textContent = sim.particles.length;
+        var a = samples[0], b = samples[samples.length - 1], dt = b.t - a.t;
+        if (dt > 0.5) {
+          var I = (b.q - a.q) / dt;
+          el('r-c').textContent = ((b.c - a.c) / dt).toFixed(2);
+          el('r-i').textContent = I.toFixed(2);
+          el('r-pa').textContent = (I * ex.qc / ex.t0 * 1e12).toFixed(0);
+        }
+      }
+
+      dropAt(12, false);
+      for (var k = 0; k < 1500; k++) sim.step();
+      sim.events.length = 0;
+
+      var hint = box.querySelector('.demo-hint');
+      box.addEventListener('click', function (e) {
+        if (hint) { hint.style.display = 'none'; hint = null; }
+        var r = box.getBoundingClientRect(), lay = view.layout();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        if (x <= lay.L || x >= lay.R) return;
+        view.addAt(x, y);
+      });
+
+      var volt = el('s-volt'), grav = el('s-grav'), visc = el('s-visc');
+      function applySliders() {
+        var kv = +volt.value, kg = +grav.value, ke = +visc.value;
+        el('o-volt').textContent = '× ' + kv.toFixed(2);
+        el('o-grav').textContent = '× ' + kg.toFixed(2);
+        el('o-visc').textContent = '× ' + ke.toFixed(2);
+        sim.setParams({
+          s: kv,
+          G: ex.G * kg,
+          drag: ke > 0 ? 'sn' : 'none',
+          Gamma: ex.Gamma * ke,
+          Re0: ke > 0 ? ex.Re0 / ke : ex.Re0
+        });
+      }
+      [volt, grav, visc].forEach(function (s) { s.addEventListener('input', applySliders); });
+      applySliders();
+
+      el('b-drop').addEventListener('click', function () { dropAt(5, true); });
+      el('b-clear').addEventListener('click', function () { sim.clear(); view.clearEffects(); view.redraw(); updateReadouts(); });
+      el('b-reset').addEventListener('click', function () { volt.value = 1; grav.value = 1; visc.value = 1; applySliders(); });
+
+      var paused = false, visible = false;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) paused = true;
+      function sync() {
+        if (visible && !paused) view.start(); else view.stop();
+        el('b-pause').textContent = paused ? 'Play' : 'Pause';
+      }
+      el('b-pause').addEventListener('click', function () { paused = !paused; sync(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }).observe(box);
+      } else {
+        visible = true;
+      }
+      sync();
+      var pend = 0;
+      window.addEventListener('resize', function () {
+        if (pend) return;
+        pend = requestAnimationFrame(function () { pend = 0; view.resize(); });
+      });
+
+      /* ---------- validation table ---------- */
+      function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+      }
+
+      function num(x) {
+        if (!isFinite(x)) return String(x);
+        if (x === 0) return '0';
+        var ax = Math.abs(x);
+        return (ax < 1e-3 || ax >= 1e4) ? sci(x, 4) : x.toPrecision(7);
+      }
+
+      function errText(r) {
+        if (r.kind === 'abs' && r.tol >= 0.01) return Math.abs(r.got - r.expected).toFixed(3);
+        if (r.err === 0) return '0';
+        return sci(r.err, 1);
+      }
+
+      function errTitle(r) {
+        return (r.kind === 'abs' ? 'absolute error' : 'relative error') + ', tolerance ' + r.tol;
+      }
+
+      function typeset(node) {
+        var MJ = window.MathJax;
+        if (MJ && typeof MJ.typesetPromise === 'function') {
+          var ready = MJ.startup && MJ.startup.promise ? MJ.startup.promise : Promise.resolve();
+          ready.then(function () { return MJ.typesetPromise([node]); }).catch(function () {});
+        }
+      }
+
+      function runChecks() {
+        var res;
+        try { res = window.FieldValidation.run(); } catch (err) {
+          el('val-summary').textContent = 'The checks could not run: ' + err.message;
+          return;
+        }
+        var tb = document.querySelector('#val-table tbody'), html = '';
+        var worst = 0, nPass = 0;
+        res.rows.forEach(function (r) {
+          if (r.pass) nPass++;
+          if (r.kind === 'rel') worst = Math.max(worst, r.err);
+          html += '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.name) +
+                  (r.note ? '<div class="val-note">' + esc(r.note) + '</div>' : '') + '</td>' +
+                  '<td>\\(' + r.formula + '\\)</td><td class="num">' + num(r.expected) + '</td><td class="num">' + num(r.got) +
+                  '</td><td class="num" title="' + errTitle(r) + '">' + errText(r) + '</td><td>' + (r.pass ? '<span class="ok">pass</span>' : '<span class="bad">fail</span>') + '</td></tr>';
+        });
+        tb.innerHTML = html;
+        el('val-summary').innerHTML = (nPass === res.rows.length ? '<span class="ok">all pass</span> ' : '<span class="bad">' + (res.rows.length - nPass) + ' failed</span> ') +
+          nPass + ' of ' + res.rows.length + ' checks pass. Largest relative error: ' + esc(sci(worst, 1)) +
+          '. Run time in your browser: ' + Math.round(res.ms) + ' ms.';
+        el('val-summary').setAttribute('data-passed', String(res.passed));
+        typeset(el('val-table'));
+      }
+
+      if (document.readyState === 'complete') setTimeout(runChecks, 50);
+      else window.addEventListener('load', function () { setTimeout(runChecks, 50); });
+    })();
+  </script>
+</body>
+</html>

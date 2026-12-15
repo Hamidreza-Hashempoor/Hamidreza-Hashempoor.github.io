@@ -120,7 +120,7 @@
     var name = el.getAttribute('aria-label');
     var arc = el.querySelector('.knob-value'), dot = el.querySelector('.knob-dot');
     // hover: a mouse is over the dial; kbFocus: focused, and last used from the keyboard
-    var step = 0.05, drag = null, hover = false, kbFocus = false, wheelAcc = 0;
+    var step = 0.05, drag = null, hover = false, kbFocus = false, wheelAcc = 0, turnedAt = 0;
 
     function text() { return name + ' ' + factor(params[key]) + ' · ' + PHYS[key](params[key]); }
 
@@ -131,7 +131,7 @@
       dot.setAttribute('cy', (18 + 14.5 * Math.sin(th)).toFixed(2));
       el.setAttribute('aria-valuenow', v.toFixed(2));
       el.setAttribute('aria-valuetext', factor(v) + ', ' + PHYS[key](v));
-      el.setAttribute('title', name + ' ' + factor(v) + ': drag, scroll or use the arrow keys; double-click resets');
+      el.setAttribute('title', name + ' ' + factor(v) + ': press and turn around the dial, scroll, or use the arrow keys; double-click resets');
     }
 
     function set(v) {
@@ -145,25 +145,54 @@
       showReadout(text());
     }
 
+    /* Turning: press anywhere on the dial and move the pointer around its centre.
+       The value turns with the pointer's angle (clockwise raises it; the 270° arc
+       spans the whole range), so a press on the dot carries the dot along. The
+       pointer may leave the dial while turning; farther out gives finer control.
+       Near the centre the angle is meaningless, so motion there is ignored. */
+    function pointerAngle(e) {
+      var dx = e.clientX - drag.cx, dy = e.clientY - drag.cy;
+      if (dx * dx + dy * dy < drag.dead * drag.dead) return null;
+      return Math.atan2(dy, dx) * 180 / Math.PI;       // screen axes: grows clockwise
+    }
+
     el.addEventListener('pointerdown', function (e) {
       if (!on || (e.pointerType === 'mouse' && e.button !== 0)) return;
       e.preventDefault();
       kbFocus = false;
       if (el.focus) el.focus({ preventScroll: true });
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, v: params[key] };
+      var r = el.getBoundingClientRect();
+      drag = {
+        id: e.pointerId, cx: r.left + r.width / 2, cy: r.top + r.height / 2, dead: 0.15 * r.width,
+        a: null, v: params[key], x: e.clientX, y: e.clientY, moved: false
+      };
+      drag.a = pointerAngle(e);
       try { el.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
       el.classList.add('is-active');
+      doc.documentElement.classList.add('field-turning');
       showReadout(text());
     });
     el.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
-      // up or right increases; 160 px of travel covers the whole range
-      set(drag.v + ((drag.y - e.clientY) + (e.clientX - drag.x)) * (max - min) / 160);
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 3) drag.moved = true;
+      var a = pointerAngle(e);
+      if (a === null) { drag.a = null; return; }      // at the centre: pick up again outside it
+      if (drag.a !== null) {
+        var d = a - drag.a;
+        if (d > 180) d -= 360; else if (d < -180) d += 360;
+        if (Math.abs(d) <= 120) {                       // a bigger step is a jump across the centre
+          drag.v = Math.min(max, Math.max(min, drag.v + d * (max - min) / 270));
+          set(drag.v);
+        }
+      }
+      drag.a = a;
     });
     function end(e) {
       if (!drag || (e && e.pointerId !== drag.id)) return;
+      if (drag.moved) turnedAt = Date.now();
       drag = null;
       el.classList.remove('is-active');
+      doc.documentElement.classList.remove('field-turning');
       hideReadoutSoon();
     }
     el.addEventListener('pointerup', end);
@@ -172,6 +201,7 @@
     el.addEventListener('dblclick', function (e) {
       if (!on) return;
       e.preventDefault();
+      if (Date.now() - turnedAt < 700) return;          // two quick turns are not a double-click
       set(1);
       hideReadoutSoon();
     });

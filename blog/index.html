@@ -524,7 +524,7 @@
             background: #ffffff;
             color: var(--muted);
             box-shadow: 0 2px 8px rgba(40, 48, 56, 0.12);
-            cursor: ns-resize;
+            cursor: grab;
             touch-action: none;
             -webkit-user-select: none;
             user-select: none;
@@ -563,6 +563,16 @@
             fill: #2e74c4;
             stroke: #ffffff;
             stroke-width: 1;
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 0.15s ease;
+        }
+
+        /* the dot is the handle: it grows under the cursor and while turning */
+        .field-knob:hover .knob-dot,
+        .field-knob.is-active .knob-dot,
+        .field-knob:focus-visible .knob-dot {
+            transform: scale(1.45);
         }
 
         .knob-sym {
@@ -586,14 +596,35 @@
             box-shadow: 0 3px 10px rgba(40, 48, 56, 0.18);
         }
 
+        /* selected (clicked): arrow keys and the wheel now act on this dial */
+        .field-knob:focus {
+            border-color: #8fb3dd;
+        }
+
         .field-knob:focus-visible {
             outline: 2px solid var(--link);
             outline-offset: 2px;
         }
 
+        .field-knob.is-active {
+            cursor: grabbing;
+        }
+
+        /* while a dial turns the pointer may roam the page: keep the grabbing hand, select no text */
+        html.field-turning,
+        html.field-turning * {
+            cursor: grabbing !important;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
         .field-knobs[aria-disabled="true"] .field-knob {
             opacity: 0.45;
             cursor: default;
+        }
+
+        .field-knobs[aria-disabled="true"] .field-knob .knob-dot {
+            transform: none;
         }
 
         .field-readout {
@@ -1053,8 +1084,9 @@
         </div>
     </div>
 
-    <script src="electricity_field/field-sim.js"></script>
-    <script src="electricity_field/field-view.js"></script>
-    <script src="electricity_field/field-background.js"></script>
+    <!-- ?v= changes with each script update, so a fresh page never runs a cached older script -->
+    <script src="electricity_field/field-sim.js?v=20261215"></script>
+    <script src="electricity_field/field-view.js?v=20261215"></script>
+    <script src="electricity_field/field-background.js?v=20261215"></script>
 </body>
 </html>

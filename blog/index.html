@@ -425,6 +425,15 @@
         .page {
             position: relative;
             z-index: 1;
+            padding-bottom: 112px;      /* the end of the page scrolls clear of the controls */
+        }
+
+        /* short windows where the sidebar starts left of x = 136 px (the dials' right edge):
+           a sticky sidebar would sit under the controls for good */
+        @media (min-width: 981px) and (max-width: 1540px) and (max-height: 780px) {
+            .sidebar {
+                position: static;
+            }
         }
 
         .field-controls {
@@ -433,7 +442,21 @@
             bottom: 16px;
             z-index: 3;
             display: flex;
+            flex-direction: column;
+            align-items: flex-start;
             gap: 8px;
+            pointer-events: none;       /* only the rows of buttons and dials take clicks */
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: auto;
+        }
+
+        .field-knobs {
+            position: relative;
         }
 
         .field-controls[hidden] {
@@ -490,6 +513,115 @@
             line-height: 1;
         }
 
+        /* dials for gravity, air viscosity and voltage: the arc shows the value, the tick at the top the real system's value */
+        .field-knob {
+            position: relative;
+            flex: 0 0 auto;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: #ffffff;
+            color: var(--muted);
+            box-shadow: 0 2px 8px rgba(40, 48, 56, 0.12);
+            cursor: ns-resize;
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
+            transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+        }
+
+        .field-knob svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .knob-track,
+        .knob-value {
+            fill: none;
+            stroke-width: 2.6;
+            stroke-linecap: round;
+        }
+
+        .knob-track {
+            stroke: #e3e7eb;
+        }
+
+        .knob-value {
+            stroke: #2e74c4;
+        }
+
+        .knob-tick {
+            stroke: #a9b5c0;
+            stroke-width: 1.2;
+        }
+
+        .knob-dot {
+            fill: #2e74c4;
+            stroke: #ffffff;
+            stroke-width: 1;
+        }
+
+        .knob-sym {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .field-knob:hover,
+        .field-knob.is-active {
+            color: var(--link-hover);
+            border-color: #b9c6d0;
+            box-shadow: 0 3px 10px rgba(40, 48, 56, 0.18);
+        }
+
+        .field-knob:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 2px;
+        }
+
+        .field-knobs[aria-disabled="true"] .field-knob {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .field-readout {
+            position: absolute;         /* out of the flow, so the hidden label never widens the clickable row */
+            left: 100%;
+            top: 50%;
+            margin-left: 10px;
+            width: max-content;
+            max-width: calc(100vw - 160px);
+            padding: 3px 9px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 8px rgba(40, 48, 56, 0.12);
+            color: #3f464d;
+            font-size: 0.8rem;
+            font-variant-numeric: tabular-nums;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-4px, -50%);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .field-readout.show {
+            opacity: 1;
+            transform: translate(0, -50%);
+        }
+
         @media (max-width: 640px) {
             .field-controls {
                 left: 10px;
@@ -509,6 +641,19 @@
 
             .field-btn .info-i {
                 font-size: 15px;
+            }
+
+            .field-row {
+                gap: 6px;
+            }
+
+            .field-knob {
+                width: 30px;
+                height: 30px;
+            }
+
+            .knob-sym {
+                font-size: 13px;
             }
         }
 
@@ -885,10 +1030,27 @@
     </main>
 
     <div id="field-controls" class="field-controls" hidden>
-        <button type="button" id="field-toggle" class="field-btn" aria-pressed="false" title="Turn off the electric-field background" aria-label="Turn off the electric-field background">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8"></path><path d="M6.6 7.2a7.5 7.5 0 1 0 10.8 0"></path></svg>
-        </button>
-        <a class="field-btn" href="electricity_field/index.html" title="Physics &amp; formulation" aria-label="Physics and formulation of the background simulation"><span class="info-i" aria-hidden="true">i</span></a>
+        <div class="field-row">
+            <button type="button" id="field-toggle" class="field-btn" aria-pressed="false" title="Turn off the electric-field background" aria-label="Turn off the electric-field background">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8"></path><path d="M6.6 7.2a7.5 7.5 0 1 0 10.8 0"></path></svg>
+            </button>
+            <a class="field-btn" href="electricity_field/index.html" title="Physics &amp; formulation" aria-label="Physics and formulation of the background simulation"><span class="info-i" aria-hidden="true">i</span></a>
+        </div>
+        <div class="field-row field-knobs" id="field-knobs" role="group" aria-label="Background physics: gravity, air viscosity and voltage">
+            <div class="field-knob" role="slider" tabindex="0" data-param="g" aria-label="Gravity" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="× 1.00">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><path class="knob-track" d="M7.75 28.25A14.5 14.5 0 1 1 28.25 28.25"></path><path class="knob-tick" d="M18 1.8V5.2"></path><path class="knob-value" pathLength="100" d="M7.75 28.25A14.5 14.5 0 1 1 28.25 28.25"></path><circle class="knob-dot" cx="18" cy="3.5" r="2.3"></circle></svg>
+                <span class="knob-sym" aria-hidden="true">g</span>
+            </div>
+            <div class="field-knob" role="slider" tabindex="0" data-param="eta" aria-label="Air viscosity" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="× 1.00">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><path class="knob-track" d="M7.75 28.25A14.5 14.5 0 1 1 28.25 28.25"></path><path class="knob-tick" d="M18 1.8V5.2"></path><path class="knob-value" pathLength="100" d="M7.75 28.25A14.5 14.5 0 1 1 28.25 28.25"></path><circle class="knob-dot" cx="18" cy="3.5" r="2.3"></circle></svg>
+                <span class="knob-sym" aria-hidden="true">η</span>
+            </div>
+            <div class="field-knob" role="slider" tabindex="0" data-param="v" aria-label="Voltage" aria-valuemin="0.5" aria-valuemax="1.5" aria-valuenow="1" aria-valuetext="× 1.00">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><path class="knob-track" d="M7.75 28.25A14.5 14.5 0 1 1 28.25 28.25"></path><path class="knob-tick" d="M18 1.8V5.2"></path><path class="knob-value" pathLength="100" d="M7.75 28.25A14.5 14.5 0 1 1 28.25 28.25"></path><circle class="knob-dot" cx="18" cy="3.5" r="2.3"></circle></svg>
+                <span class="knob-sym" aria-hidden="true">V</span>
+            </div>
+            <span class="field-readout" id="field-readout" aria-hidden="true"></span>
+        </div>
     </div>
 
     <script src="electricity_field/field-sim.js"></script>

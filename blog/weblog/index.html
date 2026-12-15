@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamidreza Hashempoor | Scientific Blog Posts</title>
+    <style>
+        /* Same look as ../index.html */
+        :root {
+            --bg: #f4f5f7;
+            --panel: #fafbfc;
+            --text: #3f464d;
+            --muted: #6b727a;
+            --line: #d9dde2;
+            --link: #48a5c0;
+            --link-hover: #2f8ea9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: var(--bg);
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            border-bottom-color: rgba(47, 142, 169, 0.55);
+        }
+
+        .page {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 38px 34px 64px;
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 44px;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 24px;
+            align-self: start;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 18px;
+        }
+
+        .photo-wrap {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            display: block;
+        }
+
+        .sidebar-name {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+            line-height: 1.2;
+            color: #40474e;
+            font-weight: 700;
+        }
+
+        .sidebar-bio {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .sidebar-location {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            border: 1px solid #d8dde2;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #5f6770;
+            font-size: 0.92rem;
+        }
+
+        .loc-icon {
+            width: 15px;
+            height: 15px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .loc-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: #5f6770;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: block;
+        }
+
+        .side-links {
+            margin: 16px 0 0;
+            padding: 14px 0 0;
+            border-top: 1px solid var(--line);
+            list-style: none;
+            display: grid;
+            gap: 8px;
+            padding-left: 0;
+        }
+
+        .side-links li {
+            font-size: 0.97rem;
+        }
+
+        .content {
+            padding-right: 20px;
+        }
+
+        .hero {
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: clamp(2rem, 3.8vw, 2.8rem);
+            line-height: 1.12;
+            color: #40474e;
+            font-weight: 700;
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 70ch;
+            color: #56606a;
+            font-size: 1rem;
+        }
+
+        .hero .back-link {
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        .section {
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+            margin-top: 16px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 1.45rem;
+            line-height: 1.2;
+            color: #40474e;
+            font-weight: 700;
+        }
+
+        .news-list {
+            margin: 0;
+            padding-left: 20px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .news-list li {
+            font-size: 0.97rem;
+            color: #4e555d;
+        }
+
+        .news-date {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 8px;
+            border: 1px solid #cfd6dd;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: #68707a;
+            background: #f8fafc;
+            vertical-align: 1px;
+        }
+
+        @media (max-width: 980px) {
+            .page {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 26px 18px 48px;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .photo-wrap {
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <aside class="sidebar">
+            <div class="photo-wrap">
+                <img class="avatar" src="../../resources/hamid.jpg" alt="Hamidreza Hashempoor portrait">
+            </div>
+            <h2 class="sidebar-name">Hamidreza Hashempoor</h2>
+            <p class="sidebar-bio">
+                ELLIS and IMPRSIS doctoral on probabilistic models.
+            </p>
+            <p class="sidebar-bio">
+                <span class="sidebar-location">
+                    <span class="loc-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"></path>
+                            <circle cx="12" cy="11" r="2.4"></circle>
+                        </svg>
+                    </span>
+                    Stuttgart and Amsterdam.
+                </span>
+            </p>
+
+
+            <ul class="side-links">
+                <li><a href="https://hamidreza-hashempoor.github.io/">Home page</a></li>
+                <li><a href="../cv/Resume.pdf">CV (PDF)</a></li>
+                <li><a href="https://scholar.google.com/citations?user=Gx6JOqoAAAAJ&amp;hl=en">Google Scholar</a></li>
+                <li><a href="https://sites.google.com/view/hamidrezahashempoor/home?authuser=3">Previous website (Out Dated)</a></li>
+            </ul>
+        </aside>
+
+        <section class="content">
+            <section class="hero">
+                <h1>Scientific blog posts</h1>
+                <p>
+                    Paper explainers, reference notes and interactive tools on machine learning and probabilistic models.
+                </p>
+                <p class="back-link"><a href="../index.html">&larr; Back to news &amp; publications</a></p>
+            </section>
+
+            <section class="section">
+                <h2>All posts</h2>
+                <ul class="news-list">
+                    <li>
+                        Distances &amp; Divergences Dictionary: an interactive companion to the taxonomy post (original idea suggested by <a href="https://franknielsen.github.io/Divergence/index.html" target="_blank" rel="noopener">Frank Nielsen</a>) &mdash; search by name, alias or property, compare measures side by side, generate safe NumPy/PyTorch/JAX code, and optionally ask questions with a free in-browser model or your own AI token.
+                        <span class="news-date">June 2026</span>
+                        [<a href="../distances-dictionary/index.html">open tool</a>]
+                    </li>
+                    <li>
+                        AISTATS 2026 Batch: I am collecting all accepted <strong>oral and spotlight</strong> papers from AISTATS 2026, summarizing each idea and providing a simple reproducible experiment for each.
+                        <span class="news-date">June 2026</span>
+                        [<a href="../aistats2026_batch/index.html">open series</a>]
+                    </li>
+                    <li>
+                        A structured taxonomy of distances &amp; divergences (after Frank Nielsen): quick-reference table, worked numeric examples, and a viewable notebook.
+                        <span class="news-date">June 2026</span>
+                        [<a href="../distances/distances.html">open post</a>]
+                    </li>
+                    <li>
+                        AISTATS 2026 paper block: in this post I explain a structured temporal inference framework for nonlinear state-space models with hybrid discrete-continuous dynamics. I also summarize the two-stage Kalman-inspired and neural inference pipeline, stabilization strategy, and why it improves state estimation, regime detection, and imputation.
+                        <span class="news-date">Late March 2026</span>
+                        [<a href="../aistats2026/pissm.html">open post</a>]
+                    </li>
+                </ul>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

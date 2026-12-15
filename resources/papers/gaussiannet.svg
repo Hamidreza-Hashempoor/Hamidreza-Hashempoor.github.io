@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="16-QAM constellation with Gaussian reliability regions: reliable received symbols filled, unreliable ones hollow">
+  <!-- Thumbnail for "GaussianNet: Data-Assisted Channel Estimation with Deep Gaussian Networks" (KICS 2022) -->
+  <defs>
+    <radialGradient id="g">
+      <stop offset="0" stop-color="#48a5c0" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#48a5c0" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#48a5c0" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa2ab"/>
+    </marker>
+  </defs>
+  <rect width="320" height="320" fill="#ffffff"/>
+
+  <!-- I/Q axes -->
+  <g stroke="#c3c9cf" stroke-width="2" fill="none">
+    <path d="M24,160 H302" marker-end="url(#ax)"/>
+    <path d="M160,296 V18" marker-end="url(#ax)"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="18" fill="#8a929a">
+    <text x="290" y="184">I</text>
+    <text x="170" y="30">Q</text>
+  </g>
+
+  <!-- Gaussian regions around the 16 ideal symbols -->
+  <g fill="url(#g)">
+    <circle cx="64" cy="64" r="28"/><circle cx="128" cy="64" r="28"/><circle cx="192" cy="64" r="28"/><circle cx="256" cy="64" r="28"/>
+    <circle cx="64" cy="128" r="28"/><circle cx="128" cy="128" r="28"/><circle cx="192" cy="128" r="28"/><circle cx="256" cy="128" r="28"/>
+    <circle cx="64" cy="192" r="28"/><circle cx="128" cy="192" r="28"/><circle cx="192" cy="192" r="28"/><circle cx="256" cy="192" r="28"/>
+    <circle cx="64" cy="256" r="28"/><circle cx="128" cy="256" r="28"/><circle cx="192" cy="256" r="28"/><circle cx="256" cy="256" r="28"/>
+  </g>
+
+  <!-- reliable detected symbols (kept for channel estimation) -->
+  <g fill="#2f7f97">
+    <circle cx="70" cy="60" r="6"/><circle cx="123" cy="71" r="6"/><circle cx="200" cy="67" r="6"/><circle cx="252" cy="56" r="6"/>
+    <circle cx="57" cy="133" r="6"/><circle cx="132" cy="122" r="6"/><circle cx="262" cy="134" r="6"/>
+    <circle cx="69" cy="200" r="6"/><circle cx="186" cy="188" r="6"/><circle cx="259" cy="185" r="6"/>
+    <circle cx="61" cy="250" r="6"/><circle cx="135" cy="260" r="6"/><circle cx="188" cy="262" r="6"/><circle cx="248" cy="253" r="6"/>
+  </g>
+
+  <!-- unreliable detected symbols (rejected) -->
+  <g fill="#ffffff" stroke="#9aa2ab" stroke-width="2.5">
+    <circle cx="98" cy="166" r="6"/><circle cx="224" cy="98" r="6"/><circle cx="160" cy="226" r="6"/>
+    <circle cx="164" cy="134" r="6"/><circle cx="226" cy="226" r="6"/><circle cx="96" cy="96" r="6"/>
+  </g>
+</svg>

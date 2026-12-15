@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Learning from demonstration: video frames go through a CNN-RNN network that outputs the robot's trajectory">
+  <!-- Thumbnail for "Deep-LfD: Deep robot learning from demonstrations" (Software Impacts 2021) -->
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#48a5c0"/>
+    </marker>
+  </defs>
+  <rect width="320" height="320" fill="#ffffff"/>
+
+  <!-- demonstration video: stacked frames -->
+  <g stroke="#9aa2ab" stroke-width="2">
+    <rect x="44" y="26" width="92" height="68" rx="6" fill="#e9eef2"/>
+    <rect x="34" y="36" width="92" height="68" rx="6" fill="#eef3f6"/>
+    <rect x="24" y="46" width="92" height="68" rx="6" fill="#f6f9fb"/>
+  </g>
+  <!-- frame content: tissue phantom and needle -->
+  <path d="M38,104 v-26 q0,-8 8,-8 h18 l8,16 l8,-16 h18 q8,0 8,8 v26 Z" fill="#e2b98f" stroke="#b8865c" stroke-width="1.5"/>
+  <path d="M52,74 q18,36 44,0" fill="none" stroke="#5fae5f" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <path d="M82,72 a11,11 0 0 1 22,0" fill="none" stroke="#3f464d" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- arrow: frames to network -->
+  <path d="M84,122 Q92,160 118,166" fill="none" stroke="#48a5c0" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/>
+
+  <!-- network: CNN features then recurrent layer -->
+  <g stroke="#c3c9cf" stroke-width="1.5">
+    <path d="M136,140 L172,128 M136,140 L172,156 M136,140 L172,184 M136,168 L172,128 M136,168 L172,156 M136,168 L172,184 M136,196 L172,128 M136,196 L172,156 M136,196 L172,184"/>
+    <path d="M172,128 L208,148 M172,128 L208,176 M172,156 L208,148 M172,156 L208,176 M172,184 L208,148 M172,184 L208,176"/>
+  </g>
+  <g fill="#48a5c0"><circle cx="136" cy="140" r="9"/><circle cx="136" cy="168" r="9"/><circle cx="136" cy="196" r="9"/></g>
+  <g fill="#7f97ab"><circle cx="172" cy="128" r="9"/><circle cx="172" cy="156" r="9"/><circle cx="172" cy="184" r="9"/></g>
+  <g fill="#3f464d"><circle cx="208" cy="148" r="9"/><circle cx="208" cy="176" r="9"/></g>
+  <!-- recurrence loop -->
+  <path d="M162,112 a12,12 0 1 1 20,0" fill="none" stroke="#7f97ab" stroke-width="3" stroke-linecap="round" marker-end="url(#ar)"/>
+
+  <!-- arrow: network to robot -->
+  <path d="M222,176 Q236,200 238,222" fill="none" stroke="#48a5c0" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/>
+
+  <!-- robot arm -->
+  <rect x="204" y="284" width="64" height="14" rx="4" fill="#3f464d"/>
+  <path d="M236,284 L218,246 L262,226" fill="none" stroke="#5d656e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="236" cy="284" r="8" fill="#b7c0c8"/>
+  <circle cx="218" cy="246" r="8" fill="#b7c0c8"/>
+  <circle cx="262" cy="226" r="7" fill="#b7c0c8"/>
+  <!-- gripper -->
+  <path d="M266,222 l18,-14 M268,230 l20,-6" stroke="#3f464d" stroke-width="5" stroke-linecap="round"/>
+  <!-- produced trajectory -->
+  <path d="M292,214 q16,-28 -8,-56" fill="none" stroke="#5fae5f" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+</svg>

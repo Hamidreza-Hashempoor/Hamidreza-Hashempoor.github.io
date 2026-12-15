@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="A tracked pedestrian box with extra appearance cues: clothing color, clothing style and motion direction">
+  <!-- Thumbnail for "FeatureSORT": detector outputs appearance attributes (color, style, direction) next to each box -->
+  <rect width="320" height="320" fill="#ffffff"/>
+
+  <!-- ground shadow -->
+  <ellipse cx="104" cy="282" rx="44" ry="7" fill="#e6eaee"/>
+
+  <!-- pedestrian -->
+  <g>
+    <circle cx="104" cy="82" r="19" fill="#c99a7a"/>
+    <path d="M90,70 a19,19 0 0 1 30,-4 a22,14 0 0 0 -30,4 Z" fill="#3f464d"/>
+    <!-- arms -->
+    <path d="M74,112 q-8,40 -2,74" stroke="#d9534f" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <path d="M134,112 q8,40 2,74" stroke="#d9534f" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <!-- shirt -->
+    <path d="M72,114 q0,-12 14,-14 h36 q14,2 14,14 v66 h-64 Z" fill="#d9534f"/>
+    <!-- trousers -->
+    <path d="M74,178 h60 l-4,98 h-22 l-4,-70 l-4,70 h-22 Z" fill="#3f464d"/>
+  </g>
+
+  <!-- detection box with track ID -->
+  <rect x="48" y="50" width="112" height="240" rx="3" fill="none" stroke="#48a5c0" stroke-width="4"/>
+  <rect x="46" y="26" width="58" height="26" rx="3" fill="#48a5c0"/>
+  <text x="75" y="44" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">ID 7</text>
+
+  <!-- links from the box to its cues -->
+  <g stroke="#b7c0c8" stroke-width="2" stroke-dasharray="4 4" fill="none">
+    <path d="M162,98 H206"/>
+    <path d="M162,170 H206"/>
+    <path d="M162,242 H206"/>
+  </g>
+
+  <!-- cue chips -->
+  <g fill="#f4f7fa" stroke="#d9dde2" stroke-width="2">
+    <rect x="206" y="70" width="80" height="56" rx="10"/>
+    <rect x="206" y="142" width="80" height="56" rx="10"/>
+    <rect x="206" y="214" width="80" height="56" rx="10"/>
+  </g>
+
+  <!-- clothing color: swatches, the matching one selected -->
+  <circle cx="226" cy="98" r="9" fill="#d9534f" stroke="#3f464d" stroke-width="2.5"/>
+  <circle cx="249" cy="98" r="7" fill="#5b8bd6"/>
+  <circle cx="269" cy="98" r="7" fill="#7cbf6b"/>
+
+  <!-- clothing style: shirt glyph -->
+  <path d="M232,156 l-12,7 l5,10 l6,-3 v20 h26 v-20 l6,3 l5,-10 l-12,-7 q-4,6 -12,6 q-8,0 -12,-6 Z" fill="none" stroke="#3f464d" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- motion direction: arrow -->
+  <path d="M222,242 H264" stroke="#3f464d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M258,232 L272,242 L258,252 Z" fill="#3f464d"/>
+</svg>

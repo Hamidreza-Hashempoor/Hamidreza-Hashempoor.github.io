@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="OFDM time-frequency grid: pilot cells plus reliably detected data cells reused as extra pilots">
+  <!-- Thumbnail for "Deep Learning Based Data-Assisted Channel Estimation and Detection" (IEEE TMLCN 2025) -->
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b727a"/>
+    </marker>
+    <g id="check">
+      <path d="M-7,0 L-2,5 L7,-5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="320" height="320" fill="#ffffff"/>
+
+  <!-- data cells: 7 OFDM symbols (time) x 6 subcarriers (frequency); cell 30px, gap 4px -->
+  <g fill="#e9eef2">
+    <rect x="58" y="48" width="30" height="30" rx="4"/><rect x="92" y="48" width="30" height="30" rx="4"/><rect x="126" y="48" width="30" height="30" rx="4"/><rect x="160" y="48" width="30" height="30" rx="4"/><rect x="194" y="48" width="30" height="30" rx="4"/><rect x="228" y="48" width="30" height="30" rx="4"/><rect x="262" y="48" width="30" height="30" rx="4"/>
+    <rect x="58" y="82" width="30" height="30" rx="4"/><rect x="92" y="82" width="30" height="30" rx="4"/><rect x="126" y="82" width="30" height="30" rx="4"/><rect x="160" y="82" width="30" height="30" rx="4"/><rect x="194" y="82" width="30" height="30" rx="4"/><rect x="228" y="82" width="30" height="30" rx="4"/><rect x="262" y="82" width="30" height="30" rx="4"/>
+    <rect x="58" y="116" width="30" height="30" rx="4"/><rect x="92" y="116" width="30" height="30" rx="4"/><rect x="126" y="116" width="30" height="30" rx="4"/><rect x="160" y="116" width="30" height="30" rx="4"/><rect x="194" y="116" width="30" height="30" rx="4"/><rect x="228" y="116" width="30" height="30" rx="4"/><rect x="262" y="116" width="30" height="30" rx="4"/>
+    <rect x="58" y="150" width="30" height="30" rx="4"/><rect x="92" y="150" width="30" height="30" rx="4"/><rect x="126" y="150" width="30" height="30" rx="4"/><rect x="160" y="150" width="30" height="30" rx="4"/><rect x="194" y="150" width="30" height="30" rx="4"/><rect x="228" y="150" width="30" height="30" rx="4"/><rect x="262" y="150" width="30" height="30" rx="4"/>
+    <rect x="58" y="184" width="30" height="30" rx="4"/><rect x="92" y="184" width="30" height="30" rx="4"/><rect x="126" y="184" width="30" height="30" rx="4"/><rect x="160" y="184" width="30" height="30" rx="4"/><rect x="194" y="184" width="30" height="30" rx="4"/><rect x="228" y="184" width="30" height="30" rx="4"/><rect x="262" y="184" width="30" height="30" rx="4"/>
+    <rect x="58" y="218" width="30" height="30" rx="4"/><rect x="92" y="218" width="30" height="30" rx="4"/><rect x="126" y="218" width="30" height="30" rx="4"/><rect x="160" y="218" width="30" height="30" rx="4"/><rect x="194" y="218" width="30" height="30" rx="4"/><rect x="228" y="218" width="30" height="30" rx="4"/><rect x="262" y="218" width="30" height="30" rx="4"/>
+  </g>
+
+  <!-- pilot cells (known symbols) -->
+  <g fill="#3f464d">
+    <rect x="58" y="48" width="30" height="30" rx="4"/>
+    <rect x="58" y="116" width="30" height="30" rx="4"/>
+    <rect x="58" y="184" width="30" height="30" rx="4"/>
+    <rect x="194" y="82" width="30" height="30" rx="4"/>
+    <rect x="194" y="150" width="30" height="30" rx="4"/>
+    <rect x="194" y="218" width="30" height="30" rx="4"/>
+  </g>
+
+  <!-- reliably detected data symbols, reused as extra pilots -->
+  <g fill="#48a5c0">
+    <rect x="92" y="82" width="30" height="30" rx="4"/>
+    <rect x="126" y="150" width="30" height="30" rx="4"/>
+    <rect x="160" y="48" width="30" height="30" rx="4"/>
+    <rect x="160" y="218" width="30" height="30" rx="4"/>
+    <rect x="228" y="116" width="30" height="30" rx="4"/>
+    <rect x="262" y="184" width="30" height="30" rx="4"/>
+    <rect x="92" y="218" width="30" height="30" rx="4"/>
+  </g>
+  <g>
+    <use href="#check" x="107" y="97"/>
+    <use href="#check" x="141" y="165"/>
+    <use href="#check" x="175" y="63"/>
+    <use href="#check" x="175" y="233"/>
+    <use href="#check" x="243" y="131"/>
+    <use href="#check" x="277" y="199"/>
+    <use href="#check" x="107" y="233"/>
+  </g>
+
+  <!-- axes -->
+  <g stroke="#6b727a" stroke-width="2.5" fill="none">
+    <path d="M44,262 H296" marker-end="url(#ax)"/>
+    <path d="M44,262 V40" marker-end="url(#ax)"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="20" fill="#6b727a">
+    <text x="284" y="290">t</text>
+    <text x="22" y="52">f</text>
+  </g>
+</svg>

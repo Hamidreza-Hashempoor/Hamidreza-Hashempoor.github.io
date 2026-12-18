@@ -785,6 +785,28 @@
                     <details class="pub-item">
                         <summary>
                             <div class="pub-card">
+                                <img class="pub-thumb" src="../resources/papers/specoss.png" alt="" width="140" height="140" loading="lazy">
+                                <div class="pub-text">
+                                    <div class="pub-head">
+                                        <p class="pub-title">SpecOSS: Spectrally Generated Oscillatory State-Space Models</p>
+                                        <div class="pub-links">
+                                            <a class="pub-link-chip" href="https://openreview.net/forum?id=P1JbRNZHuA" target="_blank">pdf link</a>
+                                            <span class="pub-link-chip muted">code link</span>
+                                        </div>
+                                    </div>
+                                    <div class="pub-authors"><strong>Hamidreza Hashempoor</strong></div>
+                                    <div class="pub-venue"><strong>ICLR 2027</strong>: International Conference on Learning Representations</div>
+                                </div>
+                            </div>
+                        </summary>
+                        <div class="pub-body">
+                            <p><strong>Abstract:</strong> A time-dependent signal can be represented in different bases, and the choice of basis determines how its temporal variation is decomposed across characteristic frequencies. Oscillatory state-space models (SSMs) provide a natural way to realise such frequency-based representations: their hidden state consists of second-order modes whose natural frequencies determine which temporal patterns are represented. In the common diagonal formulation, these squared frequencies appear directly as the diagonal entries governing the state dynamics. Existing oscillatory SSMs typically initialise the frequencies randomly and adapt them during training. We introduce the Spectrally Generated Oscillatory State-Space model (SpecOSS), which instead derives their initial values from the spectral structure of orthogonal bases. We obtain these frequencies in two ways. First, Sturm&ndash;Liouville (SL) theory associates orthogonal-function bases with differential operators whose eigenvalues give squared natural frequencies (Szegő, 1939). Second, online function approximation represents the past of a signal in an orthogonal basis whose coefficients evolve through a linear operator (Lee, 1932; Wiener, 1958); the spectrum of this operator provides a second construction of the oscillator frequencies. The resulting spectral initialisations may remain fixed or be adapted during training. Because an observed signal can superimpose dynamics from several underlying components, we represent several basis-specific spectra jointly in one model and learn how to weight their readouts, allowing distinct spectral components to contribute separately without increasing the cost of the recurrence. Furthermore, we derive error bounds for the finite spectral discretisation and analyse the expressivity of fixed spectral initialisations. Across five time-dependent signal classification benchmarks, heart-rate regression from wearable sensors at sequence length fifty thousand, real-world weather forecasting, and WikiText-103 and Pile language modelling, our spectral initialisations outperform randomly initialised oscillatory models and several first-order baselines.</p>
+                        </div>
+                    </details>
+
+                    <details class="pub-item">
+                        <summary>
+                            <div class="pub-card">
                                 <img class="pub-thumb" src="../resources/papers/stochastic-bihippo.png" alt="" width="140" height="140" loading="lazy">
                                 <div class="pub-text">
                                     <div class="pub-head">
